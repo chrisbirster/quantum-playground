@@ -175,7 +175,7 @@ def tsp():
 
 ROWS = {"users": 100, "events": 10000, "topics": 20}
 SELECTIVITY = {frozenset(("users", "events")): .01,
-               frozenset(("events", "topics")): .05}
+               frozenset(("events", "topics")): .02}
 
 
 def join_cost(order):
@@ -290,7 +290,7 @@ class AdvancedTests(unittest.TestCase):
 
     def test_joins(self):
         result = joins()
-        self.assertEqual(result["optimum"],1200000)
+        self.assertEqual(result["optimum"],600000)
         self.assertGreater(result["success"],result["uniform"])
         self.assertTrue(all(result["costs"][i]==result["optimum"] for i in result["marked"]))
 
