@@ -18,3 +18,5 @@ jobs:
       - run: python lab.py all
       - run: python advanced.py all
       - run: python hardware.py
+      - run: node --check docs/app.js
+      - run: node --test docs/course.test.js
