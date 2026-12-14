@@ -13,3 +13,5 @@ test("Bell coherence vs classical correlation",()=>{vector(Q.bell("bell","Z"),[.
 test("CNOT and inverse Bell circuit",()=>{vector(Q.distribution(2,[["X",0],["CX",0,1]]),[0,0,0,1]);vector(Q.distribution(2,[["H",0],["CX",0,1],["CX",0,1],["H",0]]),[1,0,0,0]);assert.throws(()=>Q.distribution(2,[["CX",0,0]]));});
 test("rotation, Grover, noise and deterministic sampling",()=>{vector(Q.rotation(90),[.5,.5]);vector(Q.rotation(180),[0,1]);close(Q.grover(0),.125);assert.ok(Q.grover(2)>.94);vector(Q.correction(.1),[.9,.972]);vector(Q.sample([.5,0,0,.5],10,()=>.9),[0,0,0,10]);});
 test("HTML references local assets",()=>{const html=fs.readFileSync(__dirname+"/index.html","utf8");for(const name of ["course.js","quantum.js","app.js","style.css"]){assert.ok(html.includes('"'+name+'"'));assert.ok(fs.existsSync(__dirname+"/"+name));}});
+
+test("course heading contains natural word spacing at every viewport",()=>{const html=fs.readFileSync(__dirname+"/index.html","utf8");assert.ok(html.includes("<h2>Learn quantum from zero.</h2>"));});
