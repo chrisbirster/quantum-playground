@@ -2,6 +2,22 @@
 
 A hands-on quantum computing laboratory. The first five experiments use a tiny ideal state-vector simulator written in Python's standard library: no account, network, dependencies or paid hardware.
 
+## Learn from zero — free web course
+
+The companion course in `docs/` teaches 14 prerequisite lessons before the ten existing Python labs. Includes concept checks, glossary, searchable navigation, browser-local progress and interactive ideal simulations. No login, server, API keys or hardware needed.
+
+Expected Pages URL: https://chrisbirster.github.io/quantum-playground/ (requires Pages publishing to be enabled).
+
+Preview locally:
+
+```sh
+python3 -m http.server 8000 --directory docs
+# Open http://localhost:8000
+node --test docs/course.test.js
+```
+
+For free GitHub Pages hosting, open repository Settings → Pages, select GitHub Actions as the source, then run the Pages workflow. Alternatively select Deploy from a branch, main, /docs, instead of the Actions workflow. Do not configure both modes.
+
 ## Run
 
 Python 3.8+.
